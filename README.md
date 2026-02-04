@@ -53,22 +53,21 @@ All group/expense/balance routes require `Authorization: Bearer <token>`.
 
 ---
 
-## Deploy frontend to Vercel
+## Deploy both frontend and backend on Vercel
 
-1. **Deploy the backend first** (required for the app to work):
+1. Push the repo to GitHub and import the project in [Vercel](https://vercel.com).
+2. **Do not** set a Root Directory — use the repo root so both the frontend and the `api/` serverless function are used.
+3. In **Settings → Environment Variables**, add:
+   - `MONGODB_URI` — your MongoDB connection string (e.g. [MongoDB Atlas](https://www.mongodb.com/cloud/atlas))
+   - `JWT_SECRET` — a long random string for signing tokens
+4. Deploy. Vercel will run `npm run build` (builds the frontend), serve the app from `frontend/dist`, and route `/api/*` to your Express backend as a serverless function.
 
-   - Use [Railway](https://railway.app), [Render](https://render.com), or [Cyclic](https://cyclic.sh).
-   - Set env vars: `MONGODB_URI` (e.g. [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) connection string), `JWT_SECRET`.
-   - Note your backend URL (e.g. `https://your-app.railway.app`).
+**Note:** Do not set `VITE_API_URL` when deploying both on Vercel; the app uses relative `/api` so it hits the same domain.
 
-2. **Deploy the frontend to Vercel**:
+---
 
-   - Push the repo to GitHub and import the project in [Vercel](https://vercel.com).
-   - Set **Root Directory** to `frontend` (in Project Settings → General).
-   - Add **Environment Variable**:
-     - Name: `VITE_API_URL`
-     - Value: your backend URL, e.g. `https://your-app.railway.app`
-     - Apply to Production (and Preview if you want).
-   - Deploy. Vercel will run `npm run build` and serve the `dist` folder.
+## Deploy frontend and backend separately
 
-3. **CORS**: Your backend must allow the Vercel frontend origin. The backend already uses `cors({ origin: true })`, which allows any origin; for production you can restrict to your Vercel domain, e.g. `https://your-project.vercel.app`.
+1. **Backend** on [Railway](https://railway.app), [Render](https://render.com), or [Cyclic](https://cyclic.sh): set `MONGODB_URI` and `JWT_SECRET`. Note the backend URL.
+2. **Frontend** on Vercel: set **Root Directory** to `frontend`, add env var `VITE_API_URL` = your backend URL (no trailing slash).
+3. Ensure the backend allows your Vercel frontend origin (the app uses `cors({ origin: true })` by default).

@@ -1,0 +1,5 @@
+{
+  "version": 2,
+  "buildCommand": "echo 'Backend API - no build'",
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/[[...path]]" }]
+}
