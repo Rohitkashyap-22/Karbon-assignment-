@@ -1,0 +1,326 @@
+.group-detail-loading {
+  padding: 2rem;
+  text-align: center;
+  color: var(--textMuted);
+}
+
+.group-detail-header {
+  margin-bottom: 1.5rem;
+}
+
+.group-detail-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.group-detail-title-row h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.group-detail-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.group-detail-actions button {
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.group-detail-actions button.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+
+.group-detail-actions button.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.group-detail-actions button.btn-danger:hover {
+  background: #fef2f2;
+}
+
+.group-detail-error {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #fef2f2;
+  color: var(--danger);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.group-members {
+  margin-bottom: 2rem;
+}
+
+.group-members h2,
+.balance-section h2,
+.expenses-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.group-members ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.group-members li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.member-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.btn-secondary {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+}
+
+.balance-section {
+  margin-bottom: 2rem;
+}
+
+.balance-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.balance-section .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.balance-section .card-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--textMuted);
+  margin-bottom: 0.25rem;
+}
+
+.balance-section .card-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: var(--fontMono);
+}
+
+.balance-section .card-value.negative {
+  color: var(--danger);
+}
+
+.balance-section .card-value.positive {
+  color: var(--success);
+}
+
+.balance-table {
+  width: 100%;
+  max-width: 400px;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.balance-table th,
+.balance-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.balance-table th {
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.balance-table td.negative {
+  color: var(--danger);
+  font-family: var(--fontMono);
+}
+
+.balance-table td.positive {
+  color: var(--success);
+  font-family: var(--fontMono);
+}
+
+.settlements {
+  padding: 0.75rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  max-width: 400px;
+}
+
+.settlements h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--success);
+}
+
+.settlements ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.expenses-section {
+  margin-bottom: 2rem;
+}
+
+.expenses-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-search {
+  flex: 1;
+  min-width: 140px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.expenses-filters select,
+.expenses-filters input[type="date"] {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.expense-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+}
+
+.expense-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-family: var(--fontMono);
+  font-size: 1.1rem;
+}
+
+.expense-desc {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.expense-meta {
+  font-size: 0.8rem;
+  color: var(--textMuted);
+}
+
+.expense-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.expense-actions button {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+}
+
+.expense-actions button.btn-danger-inline {
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.expense-actions button.btn-danger-inline:hover {
+  background: #fef2f2;
+}
+
+.modal-wide {
+  max-width: 420px;
+}
+
+.expense-splits {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.expense-splits label {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.expense-splits input {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.empty-state {
+  color: var(--textMuted);
+  padding: 1.5rem;
+  text-align: center;
+}

@@ -1,0 +1,50 @@
+:root {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --border: #e8e6e3;
+  --text: #1c1917;
+  --textMuted: #78716c;
+  --primary: #0d9488;
+  --primaryHover: #0f766e;
+  --accent: #6366f1;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --radius: 12px;
+  --font: 'DM Sans', system-ui, sans-serif;
+  --fontMono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
